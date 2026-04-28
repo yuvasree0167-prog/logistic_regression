@@ -1,1 +1,62 @@
-# logistic_regression
+# Implementation-of-Logistic-Regression-Model-to-Predict-the-Placement-Status-of-Student
+
+## AIM:
+To write a program to implement the the Logistic Regression Model to Predict the Placement Status of Student.
+
+## Equipments Required:
+1. Hardware – PCs
+2. Anaconda – Python 3.7 Installation / Jupyter notebook
+
+## Algorithm
+1.Import all required Python libraries for data handling, graph plotting, data splitting, and Logistic Regression.
+
+2.Load the dataset from the CSV file, remove the salary column, and convert categorical data into numerical form using dummy variables.
+
+3.Separate the dataset into input features (X) and target output (y), then split the data into training and testing sets.
+
+4.Create and train the Logistic Regression model using training data, then test the model and print the accuracy.
+
+5.Select one feature for visualization, train another Logistic Regression model, plot the data points, and draw the Logistic Regression probability curve. 
+
+## Program:
+
+Program to implement the the Logistic Regression Model to Predict the Placement Status of Student.
+```
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+data = pd.read_csv("Untitled.csv")
+data = data.drop("salary", axis=1)
+data = pd.get_dummies(data, drop_first=True)
+X = data.drop("status_Placed", axis=1)
+y = data["status_Placed"]
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+model = LogisticRegression(max_iter=1000)
+model.fit(X_train, y_train)
+print("Accuracy:", model.score(X_test, y_test))
+X1 = X.iloc[:, 0].values.reshape(-1, 1)
+model_plot = LogisticRegression(max_iter=1000)
+model_plot.fit(X1, y)
+plt.scatter(X1, y, color='green')
+x_values = np.linspace(X1.min(), X1.max(), 100)
+y_values = model_plot.predict_proba(x_values.reshape(-1,1))[:,1]
+plt.plot(x_values, y_values)
+plt.xlabel("Feature")
+plt.ylabel("Probability")
+plt.title("Logistic Regression Curve")
+plt.show()
+```
+Developed by: YUVASREE S
+
+RegisterNumber:  212225230314
+
+
+## Output:
+<img width="813" height="589" alt="Screenshot 2026-04-28 093416" src="https://github.com/user-attachments/assets/fb83ceb9-e9af-4b80-ba30-cf9f18d4e815" />
+
+
+
+## Result:
+Thus the program to implement the the Logistic Regression Model to Predict the Placement Status of Student is written and verified using python programming.
